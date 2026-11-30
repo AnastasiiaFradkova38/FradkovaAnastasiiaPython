@@ -1,0 +1,8 @@
+account_number,client,balance,operation,amount
+1001,Alice Koval,2500.00,deposit,500.00
+1002,Bob Melnyk,1200.00,withdraw,400.00
+1003,Charlie Bondar,300.00,withdraw,800.00
+1004,,1500.00,deposit,200.00
+abc,Diana Novak,4000.00,deposit,100.00
+1006,Eve Shevchenko,5000.00,transfer,100.00
+1007,Taras Boyko,3200.50,deposit,1000.00
