@@ -9,9 +9,6 @@ on:
 jobs:
   quality-and-build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: Lab10
 
     steps:
       - name: Checkout repository
