@@ -1,6 +1,7 @@
 """Tests for environment-based configuration."""
 
 import pytest
+
 from bank_account_service.config import Settings
 
 

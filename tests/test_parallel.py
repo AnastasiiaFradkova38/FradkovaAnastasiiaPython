@@ -1,6 +1,7 @@
 """Tests for NumPy vectorization, parallel executors, caching, and Lock."""
 
 import pytest
+
 from bank_account_service.analytics import (
     BankStatisticsCache,
     compute_risks_sequential,

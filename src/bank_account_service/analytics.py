@@ -1,9 +1,11 @@
 """Banking analytics: Python baseline, NumPy vectorization, and LRU caching."""
 
 from __future__ import annotations
-from functools import lru_cache
+
 import math
 import random
+from functools import lru_cache
+
 import numpy as np
 from numpy.typing import NDArray
 
@@ -22,10 +24,8 @@ def statistics_python(values: list[float]) -> dict[str, float]:
     maximum = values[0]
     for v in values:
         total += v
-        if v < minimum:
-            minimum = v
-        if v > maximum:
-            maximum = v
+        minimum = min(minimum, v)
+        maximum = max(maximum, v)
     average = total / count
     variance = sum((v - average) ** 2 for v in values) / count
     return {

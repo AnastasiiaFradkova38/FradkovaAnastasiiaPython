@@ -2,11 +2,13 @@
 
 from collections.abc import Generator, Iterator
 from typing import Any
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
+
 from bank_account_service.api import app, get_session
 from bank_account_service.models import Base
 

@@ -1,11 +1,13 @@
 """FastAPI REST API for Bank Account Service."""
 
-from collections.abc import Generator
 import logging
+from collections.abc import Generator
+
 from fastapi import Depends, FastAPI, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+
 from bank_account_service.config import configure_logging, get_settings
 from bank_account_service.database import SessionLocal, engine
 from bank_account_service.models import Account, Base

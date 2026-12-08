@@ -1,9 +1,11 @@
 """Concurrency, multiprocessing, and Lock synchronization utilities."""
 
 from __future__ import annotations
+
+import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from threading import Lock, Thread
-import time
+
 from bank_account_service.analytics import compute_account_risk
 
 

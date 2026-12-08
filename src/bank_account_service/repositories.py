@@ -2,6 +2,7 @@
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+
 from bank_account_service.models import Account, Client, Transaction
 
 

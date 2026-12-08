@@ -84,7 +84,9 @@ def demo_persistence_and_transactions() -> None:
                     f"{tx.operation:12} | {tx.amount:.2f}"
                 )
 
-        print(f"\nTotal bank funds after operations: {service.get_total_funds():.2f} UAH")
+        print(
+            f"\nTotal bank funds after operations: {service.get_total_funds():.2f} UAH"
+        )
 
     settings = get_settings()
     if settings.database_url.startswith("sqlite:///"):

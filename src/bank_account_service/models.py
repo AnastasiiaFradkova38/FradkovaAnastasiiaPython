@@ -1,7 +1,9 @@
 """SQLAlchemy ORM models for clients, accounts, and transactions."""
 
 from __future__ import annotations
+
 from datetime import datetime
+
 from sqlalchemy import CheckConstraint, DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -17,7 +19,7 @@ class Client(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String(120), nullable=False)
-    accounts: Mapped[list["Account"]] = relationship(
+    accounts: Mapped[list[Account]] = relationship(
         back_populates="client", cascade="all, delete-orphan"
     )
 
@@ -38,8 +40,8 @@ class Account(Base):
     )
     client_id: Mapped[int] = mapped_column(ForeignKey("clients.id"), nullable=False)
 
-    client: Mapped["Client"] = relationship(back_populates="accounts")
-    transactions: Mapped[list["Transaction"]] = relationship(
+    client: Mapped[Client] = relationship(back_populates="accounts")
+    transactions: Mapped[list[Transaction]] = relationship(
         back_populates="account", cascade="all, delete-orphan"
     )
 
@@ -57,4 +59,4 @@ class Transaction(Base):
         DateTime, nullable=False, default=datetime.now
     )
 
-    account: Mapped["Account"] = relationship(back_populates="transactions")
+    account: Mapped[Account] = relationship(back_populates="transactions")

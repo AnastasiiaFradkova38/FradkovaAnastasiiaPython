@@ -1,8 +1,9 @@
 """Integration tests for Bank Account Service REST API, analytics, and concurrency."""
 
+import pytest
 from fastapi.testclient import TestClient
 from httpx import ASGITransport
-import pytest
+
 from bank_account_service.analytics import (
     BankStatisticsCache,
     generate_balances,

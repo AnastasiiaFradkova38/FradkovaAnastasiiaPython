@@ -1,10 +1,13 @@
 """Time (cProfile) and memory (tracemalloc) profiling utilities."""
 
 from __future__ import annotations
+
 import cProfile
 import pstats
 import tracemalloc
+
 import numpy as np
+
 from bank_account_service.analytics import (
     generate_balances,
     statistics_numpy,

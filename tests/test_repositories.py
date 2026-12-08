@@ -1,10 +1,12 @@
 """Integration tests for repositories, transactions, constraints, and DB-API."""
 
 from pathlib import Path
+
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
+
 from bank_account_service.db_api import find_account_by_number_dbapi
 from bank_account_service.models import Account, Base
 from bank_account_service.repositories import (
