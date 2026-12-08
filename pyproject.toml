@@ -37,6 +37,9 @@ where = ["src"]
 [tool.ruff]
 line-length = 88
 
+[tool.ruff.lint]
+ignore = ["B008", "B019"]
+
 [tool.mypy]
 python_version = "3.12"
 strict = true
